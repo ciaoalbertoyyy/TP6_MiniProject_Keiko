@@ -13,6 +13,7 @@ fun main() {
         println("3. Cari tugas")
         println("4. Ubah status")
         println("5. Simpan data")
+        println("6. Hapus tugas")
         println("0. Keluar")
         print("Pilihan: ")
         val pilihan = readlnOrNull()?.trim()?.toIntOrNull()
@@ -28,6 +29,7 @@ fun main() {
                 val error = service.tambah(judul, mapel, tenggat)
                 println(error ?: "Tugas ditambahkan")
             }
+
             2 -> service.tampilkan()
             3 -> {
                 print("Kata kunci judul: ")
@@ -35,21 +37,32 @@ fun main() {
                 if (hasil.isEmpty()) println("Tugas tidak ditemukan")
                 else hasil.forEach { println(service.format(it)) }
             }
+
             4 -> {
                 print("ID tugas: ")
                 val id = readlnOrNull()?.trim()?.toIntOrNull()
                 if (id == null) println("ID harus berupa angka")
                 else println(if (service.ubahStatus(id)) "Status diubah" else "Tugas tidak ditemukan")
             }
+
             5 -> {
                 Penyimpanan.simpan(file, daftar)
                 println("Data disimpan")
             }
+
+            6 -> {
+                print("ID tugas yang dihapus: ")
+                val id = readlnOrNull()?.trim()?.toIntOrNull()
+                if (id == null) println("ID harus berupa angka")
+                else println(if (service.hapus(id)) "Tugas dihapus" else "Tugas tidak ditemukan")
+            }
+
             0 -> {
                 Penyimpanan.simpan(file, daftar)
                 println("Program selesai")
                 jalan = false
             }
+
             else -> println("Pilihan tidak tersedia")
         }
     }
