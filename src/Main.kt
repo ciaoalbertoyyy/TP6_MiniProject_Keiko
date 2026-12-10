@@ -1,33 +1,56 @@
-fun main() {
-    println("Nama Proyek: TP6 MiniProject Keiko")
-    println("Dibuat oleh: Keiko Aurellia")
-    println()
+import java.io.File
 
+fun main() {
+    val file = File("tugas.txt")
+    val daftar = Penyimpanan.muat(file)
+    val service = TugasService(daftar)
     var jalan = true
+
     while (jalan) {
-        tampilkanMenu()
-        print("Pilih menu: ")
-        when (readlnOrNull()?.trim()) {
-            "1" -> tampilkanInfo()
-            "2" -> {
-                println("Terima kasih, program selesai.")
+        println("\n=== AGENDA TUGAS SISWA ===")
+        println("1. Tambah tugas")
+        println("2. Tampilkan tugas")
+        println("3. Cari tugas")
+        println("4. Ubah status")
+        println("5. Simpan data")
+        println("0. Keluar")
+        print("Pilihan: ")
+        val pilihan = readlnOrNull()?.trim()?.toIntOrNull()
+
+        when (pilihan) {
+            1 -> {
+                print("Judul tugas: ")
+                val judul = readlnOrNull() ?: ""
+                print("Mata pelajaran: ")
+                val mapel = readlnOrNull() ?: ""
+                print("Tenggat (yyyy-MM-dd): ")
+                val tenggat = readlnOrNull() ?: ""
+                val error = service.tambah(judul, mapel, tenggat)
+                println(error ?: "Tugas ditambahkan")
+            }
+            2 -> service.tampilkan()
+            3 -> {
+                print("Kata kunci judul: ")
+                val hasil = service.cari(readlnOrNull() ?: "")
+                if (hasil.isEmpty()) println("Tugas tidak ditemukan")
+                else hasil.forEach { println(service.format(it)) }
+            }
+            4 -> {
+                print("ID tugas: ")
+                val id = readlnOrNull()?.trim()?.toIntOrNull()
+                if (id == null) println("ID harus berupa angka")
+                else println(if (service.ubahStatus(id)) "Status diubah" else "Tugas tidak ditemukan")
+            }
+            5 -> {
+                Penyimpanan.simpan(file, daftar)
+                println("Data disimpan")
+            }
+            0 -> {
+                Penyimpanan.simpan(file, daftar)
+                println("Program selesai")
                 jalan = false
             }
-            else -> println("Pilihan tidak valid, coba lagi.")
+            else -> println("Pilihan tidak tersedia")
         }
-        println()
     }
-}
-
-fun tampilkanMenu() {
-    println("=== MENU ===")
-    println("1. Lihat info proyek")
-    println("2. Keluar")
-}
-
-fun tampilkanInfo() {
-    println("--- Info Proyek ---")
-    println("Nama    : TP6 MiniProject Keiko")
-    println("Pembuat : Keiko Aurellia")
-    println("Tujuan  : Latihan dasar Git dan Kotlin")
 }
