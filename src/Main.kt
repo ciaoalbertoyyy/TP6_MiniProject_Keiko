@@ -57,6 +57,17 @@ fun main() {
                 else println(if (service.hapus(id)) "Tugas dihapus" else "Tugas tidak ditemukan")
             }
 
+            7 -> {
+                print("Tampilkan (1 = Selesai, 2 = Belum): ")
+                val input = readlnOrNull()?.trim()
+                if (input != "1" && input != "2") {
+                    println("Pilihan harus 1 atau 2")
+                } else {
+                    val hasil = service.filterStatus(input == "1")
+                    if (hasil.isEmpty()) println("Tidak ada tugas dengan status tersebut")
+                    else hasil.forEach { println(service.format(it)) }
+                }
+            }
             0 -> {
                 Penyimpanan.simpan(file, daftar)
                 println("Program selesai")

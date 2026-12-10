@@ -44,4 +44,6 @@ class TugasService(private val daftar: MutableList<Tugas>) {
         return "[${tugas.id}] ${tugas.judul} | ${tugas.mapel} | Tenggat: ${tugas.tenggat} | $status"
     }
     fun hapus(id: Int): Boolean = daftar.removeIf { it.id == id }
+    fun filterStatus(selesai: Boolean): List<Tugas> =
+        daftar.filter { it.selesai == selesai }
 }
